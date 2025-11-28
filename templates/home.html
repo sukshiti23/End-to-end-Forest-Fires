@@ -1,0 +1,25 @@
+<html>
+    <body>
+        <div class="login">
+            <h1>FWI Prediction</h1>
+
+            <form action="{{url_for('predict_data')}}" method="post">
+                <input type="text" name="Temperature" placeholder="temperature"/>
+                <input type="text" name="RH" placeholder="rh"/>
+                <input type="text" name="Ws" placeholder="Ws"/>
+                <input type="text" name="Rain" placeholder="Rain"/>
+                <input type="text" name="FFMC" placeholder="FFMC"/>
+                <input type="text" name="DMC" placeholder="DMC"/>
+                <input type="text" name="ISI" placeholder="ISI"/>
+                <input type="text" name="Classes" placeholder="Classes"/>
+                <input type="text" name="Region" placeholder="Region"/>
+
+                <button type="submit" class="btn btn-primary btn-block btn-large" >Predict</button>
+            </form>
+            {% if result is defined %}
+            <h2>The FWI Prediction is {{ result }} </h2>
+            {% endif %}
+        </div>
+        
+    </body>
+</html>
